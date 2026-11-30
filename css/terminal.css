@@ -1,0 +1,253 @@
+/* ==========================================================
+   terminal.css — terminal.html (GOOSE.EXE)
+   The old computer from the night forest, seen up close:
+   a beige monitor whose green CRT screen fills the page.
+   The goose asks single-choice questions on it.
+   ========================================================== */
+
+:root {
+  /* base.css overrides */
+  --bg: #0c0f0d;
+  --text: #5dff8a;
+  --accent: #5dff8a;   /* focus outline */
+  --font-body: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-display: var(--font-body);
+
+  /* page tokens (same beige + green as the forest computer) */
+  --case: #d6cbb0;
+  --case-shadow: #b4a888;
+  --screen: #0a2613;
+  --glow: rgba(93, 255, 138, 0.35);
+  --wrong: #ff5a1f;    /* the palette orange, for the taunt */
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ---------- the monitor case ---------- */
+.computer {
+  flex: 1;
+  display: flex;
+  margin: 1.5rem;
+  padding: 1.75rem 1.75rem 2.75rem;
+  border-radius: 18px 18px 12px 12px;
+  background: var(--case);
+  box-shadow: inset -8px -8px 0 var(--case-shadow);
+}
+
+/* ---------- the green screen ---------- */
+.screen {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 2rem 2.5rem;
+  border-radius: 24px / 36px;  /* slightly bulged, like a CRT */
+  background: var(--screen);
+  color: var(--text);
+  text-shadow: 0 0 6px var(--glow);
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.85), 0 0 30px var(--glow);
+  overflow: hidden;
+}
+/* scanlines over everything on the screen */
+.screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    rgba(0, 0, 0, 0) 0 2px,
+    rgba(0, 0, 0, 0.22) 2px 4px
+  );
+}
+
+.screen-title {
+  font-size: var(--step-1);
+  font-weight: 400;
+}
+.screen-intro {
+  max-width: 60ch;
+}
+
+/* ---------- the quiz ---------- */
+.quiz {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.quiz-progress {
+  opacity: 0.7;
+  font-size: 0.875rem;
+  letter-spacing: 0.1em;
+}
+.quiz-question {
+  max-width: 60ch;
+  font-size: var(--step-1);
+  font-weight: 400;
+  line-height: 1.4;
+}
+.quiz-options {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+.option {
+  display: flex;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 40rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid transparent;
+  background: none;
+  color: inherit;
+  text-align: left;
+  text-shadow: inherit;
+  cursor: pointer;
+}
+.option-letter::after {
+  content: ")";
+}
+/* hover + keyboard focus: inverted, like a selected menu line */
+.option:hover,
+.option:focus-visible {
+  background: var(--text);
+  color: var(--screen);
+  text-shadow: none;
+}
+.option:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.option:disabled {
+  cursor: default;
+}
+.option.is-correct {
+  border-color: var(--text);
+}
+.option.is-wrong {
+  border-color: var(--wrong);
+  color: var(--wrong);
+  text-decoration: line-through;
+}
+.quiz-hint {
+  opacity: 0.55;
+  font-size: 0.875rem;
+}
+
+.feedback:empty {
+  display: none;
+}
+
+/* ---------- wrong answer: the honking goose ---------- */
+.taunt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  margin: auto;
+  text-align: center;
+}
+.taunt:focus {
+  outline: none;  /* focused by JS only so screen readers read it */
+}
+.taunt-comment {
+  color: var(--wrong);
+  text-shadow: 0 0 6px rgba(255, 90, 31, 0.5);
+}
+.taunt-goose {
+  width: 16rem;
+  animation: honk 0.35s ease-in-out infinite alternate;
+}
+@keyframes honk {
+  from { transform: rotate(-4deg) scale(1); }
+  to   { transform: rotate(4deg) scale(1.06); }
+}
+.taunt-text {
+  font-size: var(--step-2);
+}
+.taunt-redirect {
+  opacity: 0.75;
+  font-size: 0.875rem;
+}
+
+/* ---------- all correct ---------- */
+.win {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+.win:focus {
+  outline: none;
+}
+.win-text {
+  font-size: var(--step-1);
+}
+
+/* links on the screen */
+.screen a {
+  color: inherit;
+}
+.screen a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.win-link {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--text);
+  text-decoration: none;
+}
+.win-link:hover,
+.win-link:focus-visible {
+  background: var(--text);
+  color: var(--screen);
+  text-shadow: none;
+}
+
+/* ---------- the prompt at the bottom ---------- */
+.screen-prompt {
+  margin-top: auto;
+}
+.cursor {
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* ---------- footer ---------- */
+.terminal-footer {
+  padding: 0 1.5rem 1rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: rgba(223, 230, 240, 0.55);
+}
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 720px) {
+  .computer {
+    margin: 0.75rem;
+    padding: 0.75rem 0.75rem 1.5rem;
+  }
+  .screen {
+    padding: 1.25rem;
+  }
+  .taunt-goose {
+    width: 10rem;
+  }
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .taunt-goose,
+  .cursor { animation: none; }
+}

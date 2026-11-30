@@ -1,0 +1,350 @@
+/* ==========================================================
+   image-search.css — image-search.html
+   A dark-mode image search results page: search bar, tabs,
+   related-search chips and a masonry grid of goose photos.
+   One picture has the cartoon goose in it: the way on.
+   Heavy AI-use to help interprete the real google images page.
+   ========================================================== */
+
+:root {
+  /* base.css overrides */
+  --bg: #1f1f1f;
+  --text: #e3e3e3;
+  --accent: #8ab4f8;   /* focus outline + links */
+  --font-body: Arial, "Helvetica Neue", Helvetica, sans-serif;
+
+  /* page tokens */
+  --muted: #9aa0a6;
+  --line: #3c4043;
+  --pill: #303134;
+  --chip: #282a2c;
+  --card-radius: 16px;
+
+  --logo-1: var(--blue);
+  --logo-2: var(--orange);
+  --logo-3: #ffc93c;
+  --logo-4: #2db36b;
+  --logo-5: var(--orange);
+}
+
+body a {
+  color: inherit;
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.search-page {
+  padding: 1.5rem 2rem 2rem;
+}
+
+/* ---------- header: logo + search box ---------- */
+.search-header {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  flex-wrap: wrap;
+}
+.search-logo {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+.search-logo span:nth-child(1) { color: var(--logo-1); }
+.search-logo span:nth-child(2) { color: var(--logo-2); }
+.search-logo span:nth-child(3) { color: var(--logo-3); }
+.search-logo span:nth-child(4) { color: var(--logo-4); }
+.search-logo span:nth-child(5) { color: var(--logo-5); }
+
+.search-box {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  max-width: 44rem;
+  min-width: 0;
+  padding: 0.35rem 0.5rem 0.35rem 1.4rem;
+  border-radius: 999px;
+  background: var(--pill);
+}
+/* only cosmetic: plain text + two icons, nothing to click or type */
+.search-query {
+  flex: 1;
+  min-width: 0;
+  font-size: 1.05rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.search-icon {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+}
+.search-icon svg {
+  width: 1.3rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* ---------- tabs ---------- */
+.search-tabs {
+  display: flex;
+  gap: 1.75rem;
+  margin: 1.25rem -2rem 0;
+  padding: 0 2rem;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;  /* scrolls instead of overflowing on small screens */
+}
+.search-tab {
+  padding: 0.6rem 0.15rem 0.7rem;
+  border: none;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--muted);
+  font-size: 0.95rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.search-tab:hover {
+  color: var(--text);
+}
+/* the active tab: set by JS through aria-pressed */
+.search-tab[aria-pressed="true"] {
+  border-bottom-color: var(--text);
+  color: var(--text);
+}
+
+/* ---------- related-search chips ---------- */
+.search-chips {
+  display: flex;
+  gap: 0.6rem;
+  margin: 1.25rem 0;
+  padding: 0 0 0.4rem;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-color: var(--line) transparent;  /* dark scrollbar instead of a bright one */
+  scrollbar-width: thin;
+}
+.chip {
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: 3.25rem;
+  padding-right: 1.1rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--chip);
+  font-size: 0.95rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.chip:hover {
+  background: var(--pill);
+}
+.chip-thumb {
+  width: 3.25rem;
+  height: 100%;
+  object-fit: cover;
+  background: var(--line);  /* shows while there's no picture yet */
+}
+
+/* ---------- the result grid (masonry) ----------
+   CSS columns: cards flow top to bottom, then into the next column,
+   so pictures of different heights pack together without gaps. */
+.search-results {
+  columns: 15rem;
+  column-gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+.search-results > li {
+  break-inside: avoid;  /* a card never splits across two columns */
+  margin-bottom: 1.25rem;
+}
+.result {
+  display: block;
+  text-decoration: none;
+}
+.result-image {
+  display: block;  /* it's a <span> (inside a link), so it needs this to be a box */
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--card-radius);
+  background: var(--pill);
+}
+.result-image > img:first-child {
+  width: 100%;
+}
+/* no photo yet: a grey box in the shape given by "ratio" in the JSON */
+.result-placeholder {
+  display: grid;
+  place-items: center;
+  aspect-ratio: var(--ratio, 4 / 3);
+  color: var(--muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.result-title {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.result-source {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.15rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+/* the little square "site icon": the first letter of the source */
+.result-source::before {
+  content: attr(data-initial);
+  display: grid;
+  place-items: center;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 4px;
+  background: #e8eaed;
+  color: #202124;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+.result:hover .result-title {
+  text-decoration: underline;
+}
+
+/* ---------- the hidden goose: our goose in a real photo ----------
+   Plain CSS overlay: the cartoon goose PNG sits on top of a photo.
+   js/image-search.js picks the photo AND one of the spots below at random.
+   Size: change --goose-size. (The PNG has empty margins, hence the
+   negative offsets: they push the bird itself to the edge.) */
+.result-goose {
+  --goose-size: 38%;
+  position: absolute;
+  width: var(--goose-size);
+  max-width: none;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.35));
+}
+.result-goose.spot-bottom-right {
+  right: -6%;
+  bottom: -5%;
+}
+.result-goose.spot-bottom-left {
+  left: -6%;
+  bottom: -5%;
+  transform: scaleX(-1);  /* mirrored: looks into the picture */
+}
+/* half cut off by the right edge, as if peeking in */
+.result-goose.spot-right-edge {
+  right: -16%;
+  bottom: 25%;
+}
+/* found: the goose dashes off to the right, out under the maze frame */
+.result-goose.is-fleeing {
+  position: fixed;   /* JS sets top / left / width from where it was */
+  right: auto;
+  bottom: auto;
+  z-index: 999;      /* just below .maze-frame (1000): the frame covers it as it leaves */
+  animation: flee 1s cubic-bezier(0.5, 0, 0.9, 0.4) forwards;
+}
+@keyframes flee {
+  to { transform: translateX(110vw); }
+}
+
+/* ---------- loading text ---------- */
+.search-loading {
+  color: var(--muted);
+}
+
+/* ---------- the error view (other tabs + chips) ---------- */
+/* .search-error uses display:grid, which would beat the hidden attribute */
+[hidden] {
+  display: none !important;
+}
+.search-error {
+  display: grid;
+  place-content: center;
+  gap: 0.4rem;
+  min-height: 50vh;
+  color: var(--muted);
+  text-align: center;
+}
+.search-error:focus {
+  outline: none;  /* focused by JS only so screen readers read it */
+}
+.search-error-title {
+  color: var(--text);
+  font-size: var(--step-1);
+}
+/* a button that looks like a link */
+.search-error-link {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ---------- credits footer ---------- */
+.search-footer {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.search-footer h2 {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  margin-bottom: 0.4rem;
+}
+.search-footer ul {
+  margin: 0 0 0.75rem;
+  padding-left: 1.1rem;
+}
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 720px) {
+  .search-page {
+    padding: 1rem;
+  }
+  .search-header {
+    gap: 1rem;
+  }
+  .search-tabs {
+    margin-inline: -1rem;
+    padding-inline: 1rem;
+  }
+  .search-results {
+    columns: 9rem;
+  }
+}
+
+/* ---------- reduced motion: the goose just disappears ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .result-goose.is-fleeing {
+    animation: none;
+    opacity: 0;
+  }
+}

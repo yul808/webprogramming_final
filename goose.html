@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The goose</title>
+<meta name="description" content="The end of the maze: the goose is fast asleep. Now catch it, the right way.">
+<link rel="icon" href="assets/icons/favicon.png" type="image/png">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/frame.css">
+<link rel="stylesheet" href="css/goose.css">
+<script src="js/frame.js" defer></script>
+<script src="js/goose.js" defer></script>
+</head>
+<body>
+
+  <!-- maze frame: identical on every page -->
+  <div class="maze-frame" aria-hidden="true"></div>
+  <header class="maze-header">
+    <a class="maze-logo" href="index.html">THE <span>MAZE</span></a>
+    <p class="maze-tag">Webprogramming SoSe 26</p>
+  </header>
+  <!-- /maze frame -->
+
+  <!-- THE FINAL PAGE
+       Step 1: the goose sleeps. Clicking it only startles it: it runs off and the player
+               is sent back to an earlier page (RUN_AWAY_TO in js/goose.js).
+               The trick: click the cage hanging from the top of the frame, so it falls on the goose.
+       Step 2: the real victory screen, with the goose in the cage. -->
+  <main class="finale" id="finale">
+
+    <!-- ===== step 1: the trap ===== -->
+    <section class="scene" id="scene" aria-labelledby="finale-title">
+      <h1 class="visually-hidden" id="finale-title">The sleeping goose</h1>
+
+      <!-- the dare: js/goose.js swaps this text after each failed attempt -->
+      <p class="dare" id="dare" aria-live="polite">There it is. Fast asleep. Go on, catch it.</p>
+
+      <!-- the cage: hangs behind the top of the frame, only its bottom bars show.
+           Clicking it drops it on the goose: the actual way to win. -->
+      <button type="button" class="cage" id="cage" aria-label="A cage hanging from the top. Drop it."></button>
+
+      <!-- the goose: a button, so it also works with Tab + Enter. Clicking it is the wrong move. -->
+      <button type="button" class="goose" id="goose" aria-label="The sleeping goose">
+        <img src="assets/geese/goose_sleeping.png" alt="" width="800" height="800">
+      </button>
+    </section>
+
+    <!-- ===== step 2: the real victory ===== -->
+    <section class="win" id="win" aria-labelledby="win-title" tabindex="-1" hidden>
+      <!-- confetti: purely decorative -->
+      <div class="confetti" aria-hidden="true"></div>
+
+      <div class="certificate">
+        <p class="win-kicker">★ ★ ★ Official ★ ★ ★</p>
+        <h2 id="win-title">You caught the goose!</h2>
+
+        <!-- the goose in its cage (the cage is drawn with CSS, same as above) -->
+        <div class="caged" role="img" aria-label="The goose, asleep inside the cage">
+          <img src="assets/geese/goose_sleeping.png" alt="" width="800" height="800">
+          <span class="cage cage-small" aria-hidden="true"></span>
+        </div>
+
+        <p class="win-line">The maze is complete.</p>
+        <p class="win-stat" id="win-stat"></p>
+        <a class="win-button" id="play-again" href="index.html">Play again</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="finale-footer">
+    <p>Shh. Don't wake it.</p>
+  </footer>
+
+</body>
+</html>

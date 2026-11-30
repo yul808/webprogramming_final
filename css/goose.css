@@ -1,0 +1,357 @@
+/* ==========================================================
+   goose.css — goose.html (the final page)
+   Step 1: a calm blue room, the goose asleep in the middle,
+           a cage hanging out from under the top of the frame.
+   Step 2: the real victory: an official certificate in cream
+           and gold (the fake victory was an orange game-show card).
+   ========================================================== */
+
+:root {
+  /* base.css overrides */
+  --bg: var(--blue);
+  --text: var(--white);
+  --accent: #ffe27a;   /* focus outline: gold */
+
+  /* page tokens */
+  --gold: #ffe27a;
+  --gold-dark: #c9a227;
+  --cream: #fff8e6;
+  --iron: #1d2433;     /* cage bars */
+}
+
+/* sections use display:flex/grid */
+[hidden] {
+  display: none !important;
+}
+
+/* the goose runs off sideways */
+html,
+body {
+  overflow-x: hidden;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.finale {
+  position: relative;
+  flex: 1;
+  display: flex;
+}
+
+/* ==========================================================
+   STEP 1 — THE TRAP
+   ========================================================== */
+
+.scene {
+  position: relative;
+  flex: 1;
+  /* sizes everything hangs on: change these to rescale the scene */
+  --ground: 16%;      /* where the goose lies, from the bottom */
+  --goose: 24rem;     /* width of the goose PNG (incl. its empty margins) */
+  --cage-w: 15rem;
+  --cage-h: 12.5rem;
+  --bar-w: 0.4rem;
+  --peek: 3.5rem;     /* how much of the cage shows below the frame */
+
+  /* soft spotlight on the goose + two light-blue circles like the landing page */
+  background:
+    radial-gradient(ellipse 30% 12% at 50% calc(100% - var(--ground)), rgba(255, 255, 255, 0.16), transparent 70%),
+    radial-gradient(circle at 12% 30%, rgba(108, 147, 255, 0.35) 0 6rem, transparent 6rem),
+    radial-gradient(circle at 88% 70%, rgba(108, 147, 255, 0.25) 0 9rem, transparent 9rem);
+}
+
+.dare {
+  position: absolute;
+  top: calc(var(--peek) + 2.5rem);
+  left: 0;
+  right: 0;
+  padding: 0 1rem;
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* ---------- the cage ---------- */
+.cage {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 3;          /* in front of the goose when it lands */
+  width: var(--cage-w);
+  height: var(--cage-h);
+  padding: 0;
+  border: var(--bar-w) solid var(--iron);
+  border-bottom-width: calc(var(--bar-w) * 2);
+  border-radius: 50% 50% 0.5rem 0.5rem / 35% 35% 0.5rem 0.5rem;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 calc(var(--cage-w) / 7 - var(--bar-w)),
+    var(--iron) 0 calc(var(--cage-w) / 7)
+  );
+}
+.cage::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  translate: -50% 0;
+  width: calc(var(--cage-w) * 0.14);
+  aspect-ratio: 1;
+  border: var(--bar-w) solid var(--iron);
+  border-radius: 50%;
+}
+
+/* hanging: pulled up so only --peek shows; sways a little */
+.scene .cage {
+  top: calc(var(--peek) - var(--cage-h));
+  cursor: pointer;
+  transform-origin: 50% -40rem;   /* swings from far above, behind the frame */
+  animation: sway 3.5s ease-in-out infinite;
+  transition: top 0.45s cubic-bezier(0.55, 0, 1, 0.45);  /* speeds up like falling */
+}
+.scene .cage:hover {
+  animation-duration: 1.2s;  /* wobbles faster when you point at it */
+}
+.scene .cage:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+@keyframes sway {
+  0%, 100% { rotate: -0.6deg; }
+  50%      { rotate: 0.6deg; }
+}
+
+/* dropped: bottom edge lands on the ground line, right over the goose */
+.scene .cage.is-dropped {
+  top: calc(100% - var(--ground) - var(--cage-h));
+  animation: none;
+  cursor: default;
+}
+/* a small squash when it hits the ground */
+.scene .cage.is-landed {
+  animation: thud 0.3s ease-out;
+}
+@keyframes thud {
+  40% { scale: 1.04 0.94; }
+}
+
+/* after failed attempts the cage gets more obvious (set by JS) */
+.scene.needs-hint .cage {
+  animation: sway 0.9s ease-in-out infinite;
+  filter: drop-shadow(0 0 10px var(--gold));
+}
+
+/* ---------- the goose ----------
+   The button is only as big as the goose itself (the click area);
+   the PNG inside is bigger because of its empty margins, so it is
+   shifted by the measured margins (goose_sleeping.png: the bird
+   spans 27%–83% of the width and 27%–75% of the height). */
+.goose {
+  position: absolute;
+  left: 50%;
+  bottom: var(--ground);
+  translate: -50% 0;
+  z-index: 2;
+  width: calc(var(--goose) * 0.565);
+  height: calc(var(--goose) * 0.48);
+  padding: 0;
+  border: none;
+  border-radius: 40%;
+  background: none;
+  cursor: pointer;
+}
+.goose img {
+  position: absolute;
+  left: calc(var(--goose) * -0.2675);
+  top: calc(var(--goose) * -0.269);
+  width: var(--goose);
+  max-width: none;
+  pointer-events: none;
+}
+.goose:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 6px;
+}
+.goose:disabled {
+  cursor: default;
+}
+
+/* clicked: jumps in fright … */
+.goose.is-startled img {
+  animation: startle 0.35s ease-out;
+}
+@keyframes startle {
+  40% { transform: translateY(-1.5rem) rotate(-6deg); }
+}
+/* … and dashes off to the right, under the frame */
+.goose.is-fleeing {
+  animation: flee 0.9s cubic-bezier(0.5, 0, 0.9, 0.4) forwards;
+}
+@keyframes flee {
+  to { transform: translateX(110vw); }
+}
+/* ==========================================================
+   STEP 2 — THE REAL VICTORY
+   ========================================================== */
+
+.win {
+  position: relative;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 2rem 1.5rem;
+  overflow: hidden;
+  /* golden sunburst: warmer than the fake victory's blue one */
+  background:
+    radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.35), transparent 55%),
+    repeating-conic-gradient(from 0deg at 50% 45%, var(--orange) 0deg 10deg, #ff7a45 10deg 20deg);
+}
+.win:focus {
+  outline: none;  /* focused by JS only so screen readers read it */
+}
+
+/* confetti: same technique as on fake-victory.html */
+.confetti {
+  position: absolute;
+  inset: -100% 0 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, var(--blue) 0 4px, transparent 5px),
+    radial-gradient(circle, var(--gold) 0 3px, transparent 4px),
+    radial-gradient(circle, var(--white) 0 3px, transparent 4px),
+    radial-gradient(circle, var(--blue) 0 3px, transparent 4px);
+  background-size: 140px 160px, 110px 130px, 170px 120px, 90px 150px;
+  background-position: 0 0, 40px 60px, 80px 20px, 20px 90px;
+  animation: confetti-fall 6s linear infinite;
+}
+@keyframes confetti-fall {
+  to { transform: translateY(50%); }
+}
+
+/* the certificate: cream paper, double gold border */
+.certificate {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  max-width: 34rem;
+  padding: 2.25rem 2rem;
+  border: 6px double var(--gold-dark);
+  outline: 4px solid var(--cream);
+  border-radius: 6px;
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  animation: rise 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+@keyframes rise {
+  from { transform: translateY(2rem) scale(0.9); opacity: 0; }
+}
+
+.win-kicker {
+  color: var(--gold-dark);
+  font-family: var(--font-display);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.win h2 {
+  color: var(--orange);
+  font-size: var(--step-3);
+}
+.win-line {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+}
+.win-stat {
+  color: #6b6150;
+  font-size: 0.9rem;
+}
+.win-stat:empty {
+  display: none;
+}
+
+/* the goose in its cage, smaller: same cage drawing, other sizes */
+.caged {
+  --goose: 13rem;
+  --cage-w: 9.75rem;
+  --cage-h: 8.1rem;
+  --bar-w: 0.28rem;
+  position: relative;
+  width: var(--cage-w);
+  height: calc(var(--cage-h) + var(--cage-w) * 0.2);  /* room for the ring */
+  margin: 0.5rem 0;
+}
+.caged img {
+  position: absolute;
+  /* line the bird (not the PNG's empty margins) up with the cage */
+  left: calc(50% - var(--goose) * 0.55);
+  bottom: calc(var(--goose) * -0.2525 + 0.6rem);
+  width: var(--goose);
+  max-width: none;
+}
+.cage-small {
+  bottom: 0;
+}
+
+.win-button {
+  margin-top: 0.5rem;
+  padding: 0.8rem 1.6rem;
+  border-radius: 999px;
+  background: var(--orange);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  text-decoration: none;
+  box-shadow: 0 5px 0 var(--orange-dark);
+  transition: transform 0.15s ease;
+}
+.win-button:hover {
+  transform: translateY(-2px);
+}
+.win-button:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 4px;
+}
+
+/* ---------- footer ---------- */
+.finale-footer {
+  padding: 0.75rem 1rem 1rem;
+  text-align: center;
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 720px) {
+  .scene {
+    --goose: 14rem;
+    --cage-w: 10.5rem;
+    --cage-h: 8.75rem;
+    --bar-w: 0.3rem;
+    --peek: 2.5rem;
+  }
+  .win h2 {
+    font-size: var(--step-2);
+  }
+  .certificate {
+    padding: 1.75rem 1.25rem;
+  }
+}
+
+/* ---------- reduced motion: no sway, no runs, no falling ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .scene .cage,
+  .scene.needs-hint .cage,
+  .confetti,
+  .certificate,
+  .goose.is-startled img { animation: none; }
+  .scene .cage { transition: none; }
+  .goose.is-fleeing { animation: none; opacity: 0; }
+  .win-button { transition: none; }
+}

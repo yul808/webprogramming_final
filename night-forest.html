@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Night forest</title>
+<meta name="description" content="A dark forest. Somewhere between the bushes, something glints.">
+<link rel="icon" href="assets/icons/favicon.png" type="image/png">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/frame.css">
+<link rel="stylesheet" href="css/night-forest.css">
+<script src="js/frame.js" defer></script>
+<script src="js/night-forest.js" defer></script>
+</head>
+<body>
+
+  <!-- maze frame: identical on every page -->
+  <div class="maze-frame" aria-hidden="true"></div>
+  <header class="maze-header">
+    <a class="maze-logo" href="index.html">THE <span>MAZE</span></a>
+    <p class="maze-tag">Webprogramming SoSe 26</p>
+  </header>
+  <!-- /maze frame -->
+
+  <main class="forest" id="forest">
+    <h1 class="visually-hidden">Night forest</h1>
+
+    <!-- The "world" is two screens wide. After the goose runs off,
+         it slides left by one screen: the camera follows the goose. -->
+    <div class="world" id="world">
+
+      <!-- ===== screen 1: the dark forest ===== -->
+      <section class="scene scene-forest" aria-label="Dark forest">
+        <!-- trees: --left = position, --h = height, --w = crown size -->
+        <div class="tree" style="--left: 3%;  --h: 78%; --w: 11rem;"></div>
+        <div class="tree" style="--left: 17%; --h: 62%; --w: 8rem;"></div>
+        <div class="tree" style="--left: 34%; --h: 84%; --w: 12rem;"></div>
+        <div class="tree" style="--left: 55%; --h: 66%; --w: 9rem;"></div>
+        <div class="tree" style="--left: 71%; --h: 80%; --w: 11rem;"></div>
+        <div class="tree" style="--left: 88%; --h: 60%; --w: 8rem;"></div>
+
+        <!-- the goose: a real button, so it also works with Tab + Enter.
+             js/night-forest.js moves it behind one of the bushes below. -->
+        <button type="button" class="goose" id="goose" aria-label="Something hiding behind a bush">
+          <img src="assets/geese/goose_peeking.png" alt="" width="800" height="800">
+        </button>
+
+        <!-- the glint of the goose's knife: z-index above the dark torch layer,
+             so it shows even where the torch isn't. This is the tell. -->
+        <span class="glint" id="glint" aria-hidden="true"></span>
+
+        <!-- bushes: the goose hides behind these.
+             --left / --bottom = position, --size = diameter -->
+        <div class="bush" style="--left: 6%;  --bottom: 4%;  --size: 11rem;"></div>
+        <div class="bush" style="--left: 24%; --bottom: 12%; --size: 8rem;"></div>
+        <div class="bush" style="--left: 40%; --bottom: 3%;  --size: 12rem;"></div>
+        <div class="bush" style="--left: 58%; --bottom: 14%; --size: 8.5rem;"></div>
+        <div class="bush" style="--left: 72%; --bottom: 5%;  --size: 10rem;"></div>
+        <div class="bush" style="--left: 86%; --bottom: 15%; --size: 7.5rem;"></div>
+
+        <!-- DECOY: the sleeping bush. Nothing is drawn behind it, only the "z z z".
+             It's a link (not part of the goose's bushes) and leads to the fake victory.
+             Its --left / --bottom / --size are also read by the .zzz below. -->
+        <a class="bush bush-sleeping" href="fake-victory.html"
+           style="--left: 13%; --bottom: 22%; --size: 6.5rem;"
+           aria-label="A bush. Something is snoring behind it."></a>
+        <!-- outside the link on purpose: only this way it can sit above the darkness (z-index) -->
+        <span class="zzz" style="--left: 13%; --bottom: 22%; --size: 6.5rem;" aria-hidden="true">
+          <span>z</span><span>z</span><span>z</span>
+        </span>
+      </section>
+
+      <!-- ===== screen 2: the clearing with the computer =====
+           inert until the camera has panned here (not clickable, not tabbable) -->
+      <section class="scene scene-clearing" id="clearing" aria-label="Clearing" inert>
+        <div class="tree" style="--left: 6%;  --h: 70%; --w: 10rem;"></div>
+        <div class="tree" style="--left: 80%; --h: 76%; --w: 11rem;"></div>
+
+        <!-- leads into the goose quiz -->
+        <a class="computer" id="computer" href="terminal.html"
+           aria-label="An old computer standing in the middle of the forest">
+          <span class="computer-monitor">
+            <span class="computer-screen">C:\&gt;<span class="computer-cursor">_</span></span>
+          </span>
+          <span class="computer-base"></span>
+          <span class="computer-keyboard"></span>
+        </a>
+      </section>
+
+    </div>
+
+    <!-- the torch: a dark layer with a see-through circle at the cursor -->
+    <div class="torch" id="torch" aria-hidden="true"></div>
+
+    <!-- read out by screen readers after each click -->
+    <p class="visually-hidden" id="status" aria-live="polite"></p>
+  </main>
+
+  <footer class="forest-footer">
+    <p>Somewhere in the dark, something glints.</p>
+  </footer>
+
+</body>
+</html>

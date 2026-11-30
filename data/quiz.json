@@ -1,0 +1,85 @@
+{
+  "title": "GOOSE.EXE",
+  "intro": "So. You followed me in here. Answer my questions, human.",
+
+  "wrongRedirect": "wiki-goose.html",
+  "redirectSeconds": 6,
+  "taunt": "Better go do your research...",
+
+  "correctComment": "Hmph. Correct.",
+
+  "win": {
+    "text": "I see there is no deceiving with you. I must go...",
+    "href": "image-search.html",
+    "label": "Continue"
+  },
+
+  "questions": [
+    {
+      "question": "Question 1: What is a group of geese on the ground called?",
+      "options": {
+        "a": "A flock",
+        "b": "A gaggle",
+        "c": "A herd",
+        "d": "A honk"
+      },
+      "answer": "b",
+      "wrong": "A what? HONK. Wrong."
+    },
+    {
+      "question": "Question 2: Which family do geese belong to?",
+      "options": {
+        "a": "Anatidae",
+        "b": "Corvidae",
+        "c": "Felidae",
+        "d": "Laridae"
+      },
+      "answer": "a",
+      "wrong": "Not even close. What should that even be?"
+    },
+    {
+      "question": "Question 3: What is a group of geese called when it's flying close together?",
+      "options": {
+        "a": "A gaggle",
+        "b": "A plump",
+        "c": "A skein",
+        "d": "A wedge"
+      },
+      "answer": "b",
+      "wrong": "Hehe, i have many names, you know?"
+    },
+    {
+      "question": "Question 4: What do geese use to navigate during migration?",
+      "options": {
+        "a": "The smell of water",
+        "b": "Following airplanes",
+        "c": "Earth's magnetic field",
+        "d": "Asking ducks for directions"
+      },
+      "answer": "c",
+      "wrong": "Gotcha!"
+    },
+    {
+      "question": "Question 5: In German, what is 'Gänsewein' (goose wine)?",
+      "options": {
+        "a": "Mulled wine",
+        "b": "Wine from Alsace",
+        "c": "What geese drink at parties",
+        "d": "Plain drinking water"
+      },
+      "answer": "d",
+      "wrong": "WRONG."
+    },
+    {
+      "question": "Question 6: What are the oldest medieval Icelandic laws called?",
+      "options": {
+        "a": "The Gray Goose Laws",
+        "b": "The Goose Code",
+        "c": "The Gander Treaty",
+        "d": "The Honk Charter"
+      },
+      "answer": "a",
+      "wrong": "Just a bunch of made-up words."
+    }
+  ]
+}

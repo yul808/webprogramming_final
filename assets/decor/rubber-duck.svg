@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 150">
+  <!-- rubber duck for fake-victory.html, drawn in the style of the pitch deck mockup.
+       Order matters: later shapes are drawn on top (tail → body → beak → head). -->
+  <g stroke="#141414" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- tail -->
+    <path d="M40 80 L28 52 Q14 58 16 72 Q18 82 24 86 Z" fill="#FFD43B"/>
+    <!-- body -->
+    <ellipse cx="102" cy="106" rx="76" ry="38" fill="#FFD43B"/>
+    <!-- beak -->
+    <path d="M166 56 Q194 52 202 62 Q190 74 164 70 Z" fill="#FF8A1F"/>
+    <!-- head -->
+    <circle cx="140" cy="52" r="32" fill="#FFD43B"/>
+    <!-- wing: a little smile on the body -->
+    <path d="M70 102 Q94 120 120 102" fill="none"/>
+  </g>
+  <!-- eye -->
+  <circle cx="150" cy="44" r="5" fill="#141414"/>
+</svg>

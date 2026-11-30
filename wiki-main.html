@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WikiGoose, the free encyclopedia</title>
+<meta name="description" content="WikiGoose: the free encyclopedia with exactly one article.">
+<link rel="icon" href="assets/icons/favicon.png" type="image/png">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/frame.css">
+<link rel="stylesheet" href="css/wiki.css">
+<link rel="stylesheet" href="css/wiki-main.css">
+<script src="js/frame.js" defer></script>
+</head>
+<body>
+
+  <!-- maze frame: identical on every page -->
+  <div class="maze-frame" aria-hidden="true"></div>
+  <header class="maze-header">
+    <a class="maze-logo" href="index.html">THE <span>MAZE</span></a>
+    <p class="maze-tag">Webprogramming SoSe 26</p>
+  </header>
+  <!-- /maze frame -->
+
+  <!-- ===== the encyclopedia main page ===== -->
+  <div class="wiki">
+
+    <!-- top bar: same as wiki-goose.html -->
+    <header class="wiki-header">
+      <a class="wiki-logo" href="wiki-main.html">
+        <svg class="wiki-logo-icon" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <text x="20" y="27" text-anchor="middle" font-family="Georgia, serif" font-size="20">G</text>
+        </svg>
+        <span class="wiki-logo-text">
+          <span class="wiki-wordmark">WikiGoose</span>
+          <span class="wiki-tagline">The Free Goose Encyclopedia</span>
+        </span>
+      </a>
+
+      <!-- cosmetic search bar: only looks like one, nothing to type or submit -->
+      <div class="wiki-search" aria-hidden="true">
+        <span class="wiki-search-field">Search WikiGoose</span>
+        <span class="wiki-search-button">Search</span>
+      </div>
+
+      <!-- cosmetic: these only look like links -->
+      <nav class="wiki-user-links" aria-label="Personal tools">
+        <span class="wiki-fake-link">Donate</span>
+        <span class="wiki-fake-link">Create account</span>
+        <span class="wiki-fake-link">Log in</span>
+      </nav>
+    </header>
+
+    <main class="wiki-main mp">
+
+      <div class="wiki-tabs mp-tabs">
+        <ul>
+          <li class="is-selected"><a href="wiki-main.html">Main Page</a></li>
+          <li><span class="wiki-fake-link">Talk</span></li>
+        </ul>
+        <ul>
+          <li class="is-selected"><a href="wiki-main.html">Read</a></li>
+          <li><span class="wiki-fake-link">View source</span></li>
+          <li><span class="wiki-fake-link">View history</span></li>
+        </ul>
+      </div>
+
+      <!-- welcome banner (the page's h1, like the big line on Wikipedia) -->
+      <section class="mp-welcome" aria-labelledby="mp-title">
+        <h1 id="mp-title">Welcome to <a href="wiki-goose.html">WikiGoose</a>,</h1>
+        <p>the <a href="https://en.wikipedia.org/wiki/Free_content">free</a> encyclopedia that
+           <a href="https://en.wikipedia.org/wiki/Help:Introduction">anyone can edit</a>.</p>
+        <p class="mp-count"><a href="wiki-goose.html">1</a> article in English</p>
+      </section>
+
+      <!-- two columns: green boxes left, blue boxes right -->
+      <div class="mp-upper">
+
+        <div class="mp-col mp-left">
+          <section class="mp-box" aria-labelledby="mp-tfa">
+            <h2 id="mp-tfa">From today's featured article</h2>
+            <div class="mp-poster" role="img" aria-label="Wanted poster: a white cartoon goose, wanted dead or alive">
+              <div class="wanted">
+                <p class="wanted-title">Wanted</p>
+                <div class="wanted-portrait">
+                  <img src="assets/geese/goose_standing.png" alt="" width="800" height="800">
+                </div>
+                <p class="wanted-subtitle">Dead or alive</p>
+              </div>
+            </div>
+            <p>A good hunter knows their <b><a href="wiki-goose.html">prey</a></b>. (<b><a href="wiki-goose.html">Full article...</a></b>)</p>
+            <p class="mp-more">
+              Recently featured: <a href="wiki-goose.html">Goose</a> · <a href="wiki-goose.html">Goose</a> ·
+              <a href="wiki-goose.html">Goose</a>
+            </p>
+          </section>
+
+          <section class="mp-box" aria-labelledby="mp-dyk">
+            <h2 id="mp-dyk">Did you know ...</h2>
+            <ul>
+              <li>... that a group of geese on the ground is called a <a href="wiki-goose.html">gaggle</a>,
+                  but a group of geese on the run is called a <i>getaway</i>?</li>
+              <li>... that not a single wanted poster for a <a href="wiki-goose.html">goose</a> has ever
+                  been successfully served?</li>
+              <li>... that geese remember faces, especially the face of anyone who once tried to
+                  <a href="wiki-goose.html">click on one</a>?</li>
+              <li>... that the expression "wild goose chase" is considered a job description by
+                  frontier sheriffs?</li>
+            </ul>
+          </section>
+        </div>
+
+        <div class="mp-col mp-right">
+          <section class="mp-box" aria-labelledby="mp-itn">
+            <h2 id="mp-itn">In the news</h2>
+            <ul>
+              <li>A <a href="wiki-goose.html">goose</a> evades capture on a landing page for the
+                  hundredth consecutive visit; witnesses say it "just ran off to the right".</li>
+              <li>The reward for information on the whereabouts of the goose is raised to
+                  <b>500 breadcrumbs</b>.</li>
+              <li>Investigators confirm that every lead in the goose case has so far turned out to be
+                  a dead end.</li>
+              <li>Local pond declares itself "goose-free"; retracts the statement the next morning.</li>
+            </ul>
+          </section>
+
+          <section class="mp-box" aria-labelledby="mp-otd">
+            <h2 id="mp-otd">On this day</h2>
+            <ul>
+              <li><b>1849</b> – The first wanted poster featuring a <a href="wiki-goose.html">goose</a>
+                  is nailed to a saloon door. By morning, both the poster and the door are gone.</li>
+              <li><b>1902</b> – A goose is elected sheriff of a small frontier town and leaves office
+                  eleven minutes later, flying south.</li>
+              <li><b>1968</b> – The first honk is recorded on magnetic tape; the recording engineer
+                  is chased out of the studio.</li>
+              <li><b>2026</b> – A goose is reported hiding somewhere inside a website. The search
+                  continues.</li>
+            </ul>
+          </section>
+        </div>
+
+      </div>
+
+      <!-- full width purple box -->
+      <section class="mp-box mp-lower" aria-labelledby="mp-tfp">
+        <h2 id="mp-tfp">Today's featured picture</h2>
+        <figure class="mp-picture">
+          <div class="mp-poster mp-poster-large" role="img"
+               aria-label="Wanted poster: a running cartoon goose, wanted dead or alive, reward 500 breadcrumbs">
+            <div class="wanted">
+              <p class="wanted-title">Wanted</p>
+              <div class="wanted-portrait">
+                <img src="assets/geese/goose_running.png" alt="" width="800" height="800">
+              </div>
+              <p class="wanted-subtitle">Dead or alive</p>
+              <p class="wanted-reward">Reward: 500 breadcrumbs</p>
+            </div>
+          </div>
+          <figcaption>
+            A wanted poster for the <a href="wiki-goose.html">goose</a>, found nailed to a fence post
+            near the edge of the map. The bird shown on it has not been seen since. Several readers
+            report that the goose on the poster faces a different direction every time they look at it.
+            <br><small>Poster: unknown artist, frontier era. Goose: still at large.</small>
+          </figcaption>
+        </figure>
+      </section>
+
+    </main>
+
+    <footer class="wiki-footer">
+      <p>This page was last edited on 24 November 2026.</p>
+      <p>
+        Text is available under the
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">Creative Commons Attribution-ShareAlike 4.0 License</a>.
+        This page is not affiliated with Wikipedia or the Wikimedia Foundation.
+      </p>
+      <!-- cosmetic: these only look like links -->
+      <div class="wiki-footer-links">
+        <span class="wiki-fake-link">Privacy policy</span>
+        <span class="wiki-fake-link">About WikiGoose</span>
+        <span class="wiki-fake-link">Disclaimers</span>
+      </div>
+    </footer>
+
+  </div>
+
+</body>
+</html>

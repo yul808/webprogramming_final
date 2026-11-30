@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Congratulations!</title>
+<meta name="description" content="You caught something in the forest. Claim your prize!">
+<link rel="icon" href="assets/icons/favicon.png" type="image/png">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/frame.css">
+<link rel="stylesheet" href="css/fake-victory.css">
+<script src="js/frame.js" defer></script>
+<script src="js/fake-victory.js" defer></script>
+</head>
+<body>
+
+  <!-- maze frame: identical on every page -->
+  <div class="maze-frame" aria-hidden="true"></div>
+  <header class="maze-header">
+    <a class="maze-logo" href="index.html">THE <span>MAZE</span></a>
+    <p class="maze-tag">Webprogramming SoSe 26</p>
+  </header>
+  <!-- /maze frame -->
+
+  <!-- FAKE VICTORY: reached from the sleeping bush in night-forest.html.
+       Step 1 celebrates, step 2 (after "Claim your prize") reveals the duck. -->
+  <main class="victory" id="victory">
+
+    <!-- confetti: purely decorative -->
+    <div class="confetti" aria-hidden="true"></div>
+
+    <!-- step 1: the celebration (PLACEHOLDER wording) -->
+    <section class="victory-step victory-win" id="win" aria-labelledby="win-title">
+      <p class="victory-kicker">★ ★ ★ Winner ★ ★ ★</p>
+      <h1 id="win-title">Congratulations!</h1>
+      <p class="victory-line">
+        You caught the <span class="victory-dash">…</span>
+        <strong class="victory-catch">a duck!</strong>
+      </p>
+      <!-- the catch: pops in together with the word "duck!" -->
+      <img class="victory-duck" src="assets/decor/rubber-duck.svg"
+           alt="A yellow rubber duck" width="210" height="150">
+      <button type="button" class="victory-button" id="claim">Claim your prize</button>
+    </section>
+
+    <!-- step 2: the reveal -->
+    <section class="victory-step victory-reveal" id="reveal" aria-labelledby="reveal-title" tabindex="-1" hidden>
+      <h2 id="reveal-title">A duck is not a goose.</h2>
+      <p>The goose is still out there, somewhere in the dark.</p>
+      <a class="victory-button" href="night-forest.html">Go back to the forest</a>
+    </section>
+
+  </main>
+
+  <footer class="victory-footer">
+    <!-- playful comment -->
+    <p>No ducks were harmed in the making of this prize.</p>
+  </footer>
+
+</body>
+</html>

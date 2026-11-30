@@ -1,0 +1,368 @@
+/* ==========================================================
+   night-forest.css — night-forest.html
+   A dark forest, the cursor is a torch. The goose hides behind
+   bushes; after the 3rd click it runs off, the "camera" pans one
+   screen to the right and shows an old computer in a clearing.
+   ========================================================== */
+
+:root {
+  /* base.css overrides */
+  --bg: #05080f;
+  --text: #dfe6f0;
+  --accent: #ffd27a;  /* focus outline, warm like torchlight */
+
+  /* page tokens */
+  --sky-top: #060a1a;
+  --sky-low: #0e1a33;
+  --ground: #0b1a12;
+  --tree-trunk: #1b130e;
+  --tree-crown: #0f2419;
+  --bush: #2e6b45;
+  --bush-light: #3c8457;
+  --ground-line: 24%;   /* where trees stand, from the bottom */
+}
+
+/* the whole page is one scene: no scrolling */
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- the visible window ---------- */
+.forest {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  /* torch position + size, updated by js/night-forest.js */
+  --x: 25%;
+  --y: 25%;
+  --torch: 3rem;
+}
+
+/* ---------- the world: two screens side by side ---------- */
+.world {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 200%;
+  display: flex;
+  transition: transform 1.8s cubic-bezier(0.6, 0, 0.3, 1);
+}
+/* camera follows the goose: slide one screen to the left */
+.forest.is-panned .world {
+  transform: translateX(-50%);
+}
+
+.scene {
+  position: relative;
+  width: 50%;
+  height: 100%;
+  background:
+    /* a few stars */
+    radial-gradient(1.5px 1.5px at 12% 14%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1px 1px at 28% 8%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1.5px 1.5px at 47% 18%, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(1px 1px at 63% 6%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1.5px 1.5px at 81% 12%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1px 1px at 93% 22%, rgba(255, 255, 255, 0.5), transparent),
+    /* sky fading into the ground */
+    linear-gradient(var(--sky-top) 0%, var(--sky-low) 58%, var(--ground) 74%, #07120c 100%);
+}
+
+/* the clearing: a patch of moonlight on the ground around the computer */
+.scene-clearing {
+  background:
+    radial-gradient(ellipse 45% 22% at 50% 82%, rgba(150, 190, 255, 0.12), transparent 70%),
+    radial-gradient(1px 1px at 20% 10%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1.5px 1.5px at 55% 15%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1px 1px at 75% 7%, rgba(255, 255, 255, 0.6), transparent),
+    linear-gradient(var(--sky-top) 0%, var(--sky-low) 58%, var(--ground) 74%, #07120c 100%);
+}
+
+/* ---------- trees ----------
+   The element is the trunk; ::before is the crown, and two
+   box-shadows on it add the extra blobs that make it look round. */
+.tree {
+  position: absolute;
+  left: var(--left);
+  bottom: var(--ground-line);
+  width: 1.4rem;
+  height: var(--h);
+  background: var(--tree-trunk);
+  z-index: 1;
+}
+.tree::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: var(--w);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--tree-crown);
+  transform: translate(-50%, -35%);
+  box-shadow:
+    calc(var(--w) * -0.35) calc(var(--w) * 0.3) 0 calc(var(--w) * -0.1) var(--tree-crown),
+    calc(var(--w) * 0.35) calc(var(--w) * 0.25) 0 calc(var(--w) * -0.1) var(--tree-crown);
+}
+
+/* ---------- bushes ---------- */
+.bush {
+  position: absolute;
+  left: var(--left);
+  bottom: var(--bottom);
+  width: var(--size);
+  height: calc(var(--size) * 0.65);
+  z-index: 3;
+  /* three overlapping circles = one bush */
+  background:
+    radial-gradient(circle at 50% 38%, var(--bush-light) 0 33%, transparent 34%),
+    radial-gradient(circle at 26% 62%, var(--bush) 0 36%, transparent 37%),
+    radial-gradient(circle at 74% 60%, var(--bush) 0 37%, transparent 38%);
+  transform-origin: 50% 100%;
+}
+/* the bush the goose is behind shakes now and then: a second tell */
+.bush.is-rustling {
+  animation: rustle 4s ease-in-out infinite;
+}
+@keyframes rustle {
+  0%, 82%, 100% { transform: rotate(0); }
+  85% { transform: rotate(-2.5deg); }
+  88% { transform: rotate(2.5deg); }
+  91% { transform: rotate(-1.5deg); }
+  94% { transform: rotate(1deg); }
+}
+
+/* ---------- the sleeping decoy bush ----------
+   Looks like any other bush; the bright "z z z" above it is the bait.
+   Clicking it leads to the fake victory (fake-victory.html). */
+.bush-sleeping {
+  display: block;
+  cursor: pointer;
+}
+.bush-sleeping:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 50%;
+}
+.zzz {
+  position: absolute;
+  left: calc(var(--left) + var(--size) * 0.55);
+  bottom: calc(var(--bottom) + var(--size) * 0.6);
+  z-index: 20;           /* above the darkness, like the glint */
+  pointer-events: none;  /* clicks go to the bush underneath */
+  display: flex;
+  align-items: flex-end;
+  gap: 0.15em;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  line-height: 1;
+  color: #fff6c9;
+  text-shadow: 0 0 8px #ffe27a, 0 0 18px rgba(255, 210, 122, 0.7);
+}
+/* each z a bit bigger and higher than the one before, floating up in turn */
+.zzz span {
+  animation: snore 2.4s ease-in-out infinite;
+}
+.zzz span:nth-child(2) { font-size: 1.3em; margin-bottom: 0.4em; animation-delay: 0.3s; }
+.zzz span:nth-child(3) { font-size: 1.6em; margin-bottom: 0.9em; animation-delay: 0.6s; }
+@keyframes snore {
+  0%, 100% { transform: translateY(0); opacity: 0.6; }
+  50%      { transform: translateY(-0.3em); opacity: 1; }
+}
+
+/* ---------- the goose ----------
+   Its position comes from the bush it hides behind: JS copies that
+   bush's --left / --bottom / --size onto the scene as --g-left etc.
+   (written short as "s" below = --g-size). */
+
+   .scene-forest {
+  --g-left: 40%;
+  --g-bottom: 3%;
+  --g-size: 12rem;
+}
+.goose {
+  position: absolute;
+  left: calc(var(--g-left) + var(--g-size) * 0.3);
+  bottom: calc(var(--g-bottom) + var(--g-size) * 0.52);
+  width: calc(var(--g-size) * 0.4);
+  height: calc(var(--g-size) * 0.4);
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  z-index: 2;
+  transition: transform 0.25s ease;
+}
+.goose img {
+  position: absolute;
+  /* offsets line the goose's head up with the button (measured on goose_peeking.png) */
+  left: calc(var(--g-size) * -0.605);
+  top: calc(var(--g-size) * -0.556);
+  width: calc(var(--g-size) * 1.4);
+  max-width: none;
+  pointer-events: none;
+}
+/* ducks down behind the bush */
+.goose.is-hiding {
+  transform: translateY(calc(var(--g-size) * 0.55));
+}
+/* 3rd click: in front of the bushes, dashing off to the right */
+.goose.is-running {
+  z-index: 4;
+  animation: run-away 0.8s ease-in forwards;
+}
+@keyframes run-away {
+  to { transform: translateX(110vw); }
+}
+
+/* ---------- the glint (tell) ----------
+   Sits on the knife in the goose's beak. */
+.glint {
+  position: absolute;
+  left: calc(var(--g-left) + var(--g-size) * 0.437 - 0.7rem);
+  bottom: calc(var(--g-bottom) + var(--g-size) * 0.6 - 0.7rem);
+  width: 1.4rem;
+  height: 1.4rem;
+  z-index: 20;
+  pointer-events: none;
+  background: #fff;
+  /* four-pointed star */
+  clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
+  filter: drop-shadow(0 0 4px #fff);
+  animation: twinkle 2.6s ease-in-out infinite;
+  transition: opacity 0.2s ease;
+}
+.glint.is-hidden {
+  opacity: 0;
+  animation: none;
+}
+@keyframes twinkle {
+  0%, 60%, 100% { transform: scale(0.45); opacity: 0.55; }
+  70%           { transform: scale(1) rotate(20deg); opacity: 1; }
+  80%           { transform: scale(0.6); opacity: 0.7; }
+}
+
+/* ---------- the torch (darkness with a hole) ---------- */
+.torch {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;  /* clicks go through to the goose */
+  background: radial-gradient(
+    circle var(--torch) at var(--x) var(--y),
+    rgba(4, 7, 16, 0) 0%,
+    rgba(4, 7, 16, 0.4) 60%,
+    rgba(3, 5, 12, 0.92) 100%
+  );
+}
+
+/* ---------- the old computer ---------- */
+.computer {
+  position: absolute;
+  left: 50%;
+  bottom: 14%;
+  z-index: 20;  /* above the darkness: lit by its own screen */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateX(-50%);
+  text-decoration: none;
+  cursor: pointer;
+}
+.computer-monitor {
+  display: block;
+  width: 13rem;
+  aspect-ratio: 4 / 3.3;
+  padding: 1rem 1rem 1.6rem;
+  border-radius: 12px 12px 8px 8px;
+  background: #d6cbb0;
+  box-shadow: inset -6px -6px 0 #b4a888, 0 0 70px rgba(90, 255, 150, 0.18);
+}
+.computer-screen {
+  display: block;
+  height: 100%;
+  padding: 0.6rem 0.7rem;
+  border-radius: 14px / 24px;
+  background: #0a2613;
+  color: #5dff8a;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 1rem;
+  text-shadow: 0 0 6px #5dff8a;
+  box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.85), 0 0 24px rgba(93, 255, 138, 0.3);
+  transition: box-shadow 0.2s ease;
+}
+.computer-cursor {
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+.computer-base {
+  display: block;
+  width: 5rem;
+  height: 1rem;
+  background: #bfb394;
+}
+.computer-keyboard {
+  display: block;
+  width: 15rem;
+  height: 1.3rem;
+  margin-top: 0.3rem;
+  border-radius: 4px;
+  background: #d6cbb0;
+  box-shadow: inset 0 -4px 0 #b4a888;
+}
+.computer:hover .computer-screen {
+  box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.85), 0 0 40px rgba(93, 255, 138, 0.6);
+}
+.computer:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 8px;
+}
+/* the goose just jumped in: the screen flickers once */
+.scene-clearing.has-goose .computer-screen {
+  animation: flicker 0.9s steps(2) 1;
+}
+@keyframes flicker {
+  0%, 40%, 80% { filter: brightness(2.2); }
+  20%, 60%, 100% { filter: brightness(1); }
+}
+
+/* ---------- footer: a short line over the bottom of the scene ---------- */
+.forest-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--frame-side) + 0.75rem);
+  z-index: 30;
+  pointer-events: none;
+  text-align: center;
+  font-size: 0.85rem;
+  color: rgba(223, 230, 240, 0.55);
+}
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 720px) {
+  .forest { --torch: 3rem; }
+  .computer { scale: 0.75; }
+}
+
+/* ---------- reduced motion: no shaking, no twinkling, no camera ride ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .bush.is-rustling,
+  .zzz span,
+  .glint,
+  .computer-cursor,
+  .scene-clearing.has-goose .computer-screen { animation: none; }
+  .glint { opacity: 1; }
+  .world,
+  .goose { transition: none; }
+  .goose.is-running { animation: none; opacity: 0; }
+}

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GOOSE.EXE</title>
+<meta name="description" content="An old computer in the forest. The goose is inside, and it has questions.">
+<link rel="icon" href="assets/icons/favicon.png" type="image/png">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/frame.css">
+<link rel="stylesheet" href="css/terminal.css">
+<script src="js/frame.js" defer></script>
+<script src="js/terminal.js" defer></script>
+</head>
+<body>
+
+  <!-- maze frame: identical on every page -->
+  <div class="maze-frame" aria-hidden="true"></div>
+  <header class="maze-header">
+    <a class="maze-logo" href="index.html">THE <span>MAZE</span></a>
+    <p class="maze-tag">Webprogramming SoSe 26</p>
+  </header>
+  <!-- /maze frame -->
+
+  <!-- the same beige computer as in the night forest, now up close.
+       Questions, answers and texts come from data/quiz.json (filled in by js/terminal.js). -->
+  <main class="computer">
+    <div class="screen" id="screen">
+
+      <h1 class="screen-title">C:\&gt; GOOSE.EXE</h1>
+      <p class="screen-intro" id="intro">Loading…</p>
+
+      <!-- 1. the quiz: one question at a time -->
+      <section class="quiz" id="quiz" aria-labelledby="question" hidden>
+        <p class="quiz-progress" id="progress"></p>
+        <h2 class="quiz-question" id="question"></h2>
+        <ol class="quiz-options" id="options"></ol>
+        <p class="quiz-hint">Press A, B, C or D, or click an answer.</p>
+      </section>
+
+      <!-- short reply after a correct answer (read out by screen readers) -->
+      <p class="feedback" id="feedback" aria-live="polite"></p>
+
+      <!-- 2. wrong answer: the goose honks at you, then you're sent back to the wiki -->
+      <section class="taunt" id="taunt" aria-labelledby="taunt-text" tabindex="-1" hidden>
+        <p class="taunt-comment" id="taunt-comment"></p>
+        <img class="taunt-goose" src="assets/geese/goose_honking.png"
+             alt="The goose honks at you, beak wide open" width="800" height="800">
+        <p class="taunt-text" id="taunt-text"></p>
+        <p class="taunt-redirect">
+          Redirecting to the wiki in <span id="countdown"></span> s…
+          <a id="taunt-link" href="wiki-goose.html">Go now</a>
+        </p>
+      </section>
+
+      <!-- 3. all answers right -->
+      <section class="win" id="win" aria-labelledby="win-text" tabindex="-1" hidden>
+        <p class="win-text" id="win-text"></p>
+        <a class="win-link" id="win-link" href="image-search.html">Continue</a>
+      </section>
+
+      <p class="screen-prompt" aria-hidden="true">C:\&gt;<span class="cursor">_</span></p>
+    </div>
+  </main>
+
+  <footer class="terminal-footer">
+    <p>Wrong answers will be returned to sender.</p>
+  </footer>
+
+</body>
+</html>

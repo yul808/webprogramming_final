@@ -1,0 +1,157 @@
+/* ==========================================================
+   wiki-goose.css — wiki-goose.html (the Goose article)
+   Shared WikiGoose look (colors, top bar, tabs, footer): css/wiki.css
+   This file: TOC column, article text, infobox (poster styles: css/wiki.css).
+   All values measured on the real page: docs/wiki-goose-styles.md
+   Heavy AI-use to interprete Wikipedia source.
+   ========================================================== */
+
+/* ---------- two columns: TOC + article ---------- */
+.wiki-layout {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);  /* 176px TOC */
+  gap: 1.5rem;
+  padding-top: 1.5rem;
+}
+
+/* ---------- table of contents ---------- */
+.wiki-toc {
+  position: sticky;
+  top: calc(var(--frame-top) + 1rem);  /* stays below the fixed maze frame */
+  align-self: start;
+  font-size: var(--wiki-small);
+  line-height: 1.6;
+}
+.wiki-toc-title {
+  font-family: var(--font-body);
+  font-size: var(--wiki-small);
+  font-weight: 700;
+  line-height: 1.6;
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid var(--wiki-border-light);
+}
+.wiki-toc ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.wiki-toc li { padding: 0.2rem 0; }
+.wiki-toc ol ol { padding-left: 0.75rem; } /* subsections indented */
+
+/* ---------- article text ---------- */
+.wiki-article p {
+  margin: 0.5rem 0 1rem;
+}
+.hatnote {
+  font-style: italic;
+  padding-left: 1.6em;
+}
+.wiki-article p.hatnote { margin: 0 0 0.5rem; }
+
+.wiki-article h2 {
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.375;
+  color: var(--wiki-heading);
+  margin: 1.125rem 0 0.5rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--wiki-border);
+  overflow: hidden;  /* line stops at the floated infobox instead of running under it */
+}
+.wiki-article h3 {
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--wiki-heading);
+  margin: 0.75rem 0 0.3rem;
+}
+
+.wiki-article h4 {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--wiki-heading);
+  margin: 0.5rem 0 0.2rem;
+}
+
+.wiki-article ul,
+.wiki-article ol {
+  margin: 0.3rem 0 0 1.6em;
+  padding: 0;
+  list-style: disc;
+}
+.wiki-article ol { list-style: decimal; }
+.wiki-article li { margin-bottom: 0.1em; }
+
+sup.reference {
+  font-size: 0.8rem;
+  line-height: 1;
+}
+
+.wiki-loading { color: var(--wiki-subtle); }
+
+/* ---------- infobox ---------- */
+.infobox {
+  float: right;
+  clear: right;
+  width: 22em;
+  margin: 0.5rem 0 0.5rem 1rem;
+  padding: 0.2em;
+  border: 1px solid var(--wiki-border);
+  background: var(--wiki-box);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+.infobox-header {
+  background: var(--wiki-taxobox);
+  font-weight: 700;
+  font-size: 1rem;
+  text-align: center;
+}
+.wiki-article .infobox-header { margin: 3px; }
+.infobox-image {
+  margin: 3px;
+  text-align: center;
+}
+.infobox-image img {
+  width: 100%;
+  background: #fff;
+}
+.infobox-image figcaption {
+  padding: 0.2rem 0;
+}
+.infobox-table {
+  width: 100%;
+  border-spacing: 3px;
+}
+.infobox-table th,
+.infobox-table td {
+  padding: 1px;
+  text-align: left;
+  font-weight: 400;
+  vertical-align: top;
+}
+.infobox-table th { width: 40%; }
+
+/* footer lines up with the article column (TOC 11rem + gap) */
+.wiki-footer { margin-left: 12.5rem; }
+
+/* ---------- narrower screens ---------- */
+@media (max-width: 1000px) {
+  /* like Wikipedia: no TOC column */
+  .wiki-layout { grid-template-columns: minmax(0, 1fr); }
+  .wiki-toc { display: none; }
+  .wiki-footer { margin-left: 0; }
+}
+
+@media (max-width: 720px) {
+  .infobox {
+    float: none;
+    width: auto;
+    max-width: 22em;
+    margin: 0.5rem auto 1rem;
+  }
+}

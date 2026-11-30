@@ -1,0 +1,299 @@
+/* ==========================================================
+   landing.css — index.html
+   Moved out of the <style> block in index.html.
+   Colors and fonts come from base.css variables.
+   ========================================================== */
+
+/* The running goose leaves the screen to the right. */
+html, body {
+  overflow-x: hidden;
+}
+
+/* ---------- background decoration ---------- */
+.bg-decor {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.dots {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.35) 2px, transparent 2px);
+  background-size: 28px 28px;
+  opacity: 0.5;
+}
+.dots.tl { top: -20px; left: -20px; }
+.dots.br { bottom: -20px; right: -20px; }
+.circle {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--blue-light);
+  opacity: 0.35;
+}
+.circle.c1 { width: 260px; height: 260px; top: -90px; right: 8%; }
+.circle.c2 { width: 60px; height: 60px; bottom: 14%; left: 6%; opacity: 0.5; }
+.circle.c3 { width: 18px; height: 18px; top: 20%; right: 14%; opacity: 0.6; }
+.ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+}
+.ring.r1 { width: 180px; height: 180px; bottom: -60px; left: -40px; }
+.ring.r2 { width: 120px; height: 120px; bottom: 0; left: 30px; }
+
+/* ---------- layout ---------- */
+header, main, footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- the maze frame, switched off ----------
+   The landing page is not inside the maze yet, so it uses the
+   shared header from frame.css but hides the frame itself.
+   The hint  brings the orange line back for a moment. */
+body {
+  padding: 0;
+}
+.maze-header {
+  position: relative; /* scrolls away with the page instead of staying fixed */
+}
+.maze-frame {
+  box-shadow: 0 0 0 2px transparent;
+  transition: box-shadow 0.6s ease;
+}
+.frame-reveal .maze-frame {
+  box-shadow: 0 0 0 2px var(--frame-line);
+  animation: frame-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes frame-pulse {
+  0%, 100% { box-shadow: 0 0 0 2px var(--frame-line); }
+  50%      { box-shadow: 0 0 0 5px var(--frame-line); }
+}
+
+main.hero {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 8vh 6vw 4vh;
+  text-align: center;
+}
+
+.eyebrow {
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0 0 18px;
+}
+
+h1 {
+  font-weight: 800;
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  line-height: 1.05;
+  margin: 0 0 22px;
+}
+h1 .accent { color: var(--orange); }
+
+.pitch {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 520px;
+  margin: 0 auto 6vh;
+}
+
+/* ---------- the goose stage ---------- */
+.stage {
+  position: relative;
+  width: 400px;
+  height: 400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.goose {
+  width: 400px;
+  height: auto;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-drag: none;
+  animation: bob 3.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* JS swaps the image to goose_running.png and adds .fled */
+.goose.fled {
+  animation: dash 0.55s cubic-bezier(.5, 0, .9, .4) forwards;
+  pointer-events: none;
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes dash {
+  0%   { transform: translateX(0);     opacity: 1; }
+  80%  { opacity: 1; }
+  100% { transform: translateX(110vw); opacity: 0; }
+}
+
+.cta {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.7);
+  opacity: 0;
+  pointer-events: none;
+  border: none;
+  background: var(--orange);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  padding: 18px 36px;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  transition: transform 0.35s cubic-bezier(.34, 1.56, .64, 1), opacity 0.35s ease, background 0.15s ease;
+}
+.cta.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+}
+.cta:hover { background: var(--orange-dark); }
+.cta:focus-visible {
+  outline: 3px solid var(--white); /* orange outline from base.css would vanish on the orange button */
+  outline-offset: 3px;
+}
+
+.hint {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin-top: 4vh;
+  min-height: 1.2em;
+}
+
+.particle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  pointer-events: none;
+}
+
+.reset-note {
+  margin-bottom: 0.5rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+.reset-note strong {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+.reset-note strong span { color: var(--orange); }
+
+footer {
+  text-align: center;
+  padding: 6vh 6vw 5vh;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* ---------- hint dialog ----------
+   A native <dialog> opened with showModal(): the browser moves
+   focus into it, keeps Tab inside and closes it on Esc. */
+.hint-dialog {
+  max-width: min(26rem, calc(100vw - 2rem));
+  padding: 2rem 2.25rem;
+  border: none;
+  border-radius: 20px;
+  background: var(--white);
+  color: var(--ink);
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  overflow: visible; /* lets the arrow stick out of the card */
+}
+.hint-dialog::backdrop {
+  background: rgba(16, 25, 58, 0.55);
+}
+/* once the hint is showing, clear the backdrop in order for the frame line to be visible */
+.hint-dialog.is-answered::backdrop {
+  background: transparent;
+}
+
+.hint-dialog h2 {
+  font-size: var(--step-2);
+  font-weight: 700;
+  margin-bottom: 1.25rem;
+}
+.hint-text {
+  font-size: 1.05rem;
+  line-height: 1.5;
+  margin-bottom: 1.5rem;
+}
+
+.hint-actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+}
+.hint-dialog button {
+  border: 2px solid var(--orange);
+  border-radius: 999px;
+  padding: 0.6rem 1.4rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.btn-primary {
+  background: var(--orange);
+  color: var(--white);
+}
+.btn-primary:hover { background: var(--orange-dark); border-color: var(--orange-dark); }
+.btn-secondary {
+  background: transparent;
+  color: var(--orange-dark);
+}
+.btn-secondary:hover { background: rgba(255, 90, 31, 0.1); }
+.hint-dialog button:focus-visible {
+  outline: 3px solid var(--ink); /* orange outline would vanish on the orange buttons */
+  outline-offset: 3px;
+}
+
+/* arrow pointing up-left, out of the card towards the frame */
+.hint-arrow {
+  position: absolute;
+  top: -3.25rem;
+  left: -3.25rem;
+  width: 4.5rem;
+  color: var(--orange);
+  animation: nudge 1.4s ease-in-out infinite;
+}
+@keyframes nudge {
+  0%, 100% { transform: translate(0, 0); }
+  50%      { transform: translate(-6px, -6px); }
+}
+
+@media (max-width: 480px) {
+  .stage { width: 220px; height: 220px; }
+  .goose { width: 200px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose { animation: none; }
+  .goose.fled { animation: none; opacity: 0; } /* just disappear, no dash */
+  .cta { transition: opacity 0.2s ease; }
+  .cta.visible { transform: translate(-50%, -50%) scale(1); }
+  .frame-reveal .maze-frame,
+  .hint-arrow { animation: none; }
+}

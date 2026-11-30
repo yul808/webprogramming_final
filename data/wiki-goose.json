@@ -1,0 +1,32 @@
+{
+  "title": "Goose",
+  "textFile": "data/wiki-goose.wiki",
+  "linkBase": "https://en.wikipedia.org/wiki/",
+
+    "exit": {
+    "target": "this",
+    "href": "night-forest.html"
+  },
+
+  "hatnote": "\"Geese\" redirects here. For the band, see [[Geese (band)]]. For other uses, see [[Goose (disambiguation)]].",
+
+  "infobox": {
+    "title": "Goose",
+    "image": "assets/geese/goose_standing.png",
+    "imageAlt": "Wanted poster: a white cartoon goose, wanted dead or alive",
+    "poster": {
+      "title": "Wanted",
+      "subtitle": "Dead or alive"
+    },
+    "caption": "A WANTED [[Greylag goose]] (''Anser anser'')",
+    "classificationTitle": "Scientific classification",
+    "rows": [
+      ["Kingdom", "[[Animalia]]"],
+      ["Phylum", "[[Chordata]]"],
+      ["Class", "[[Bird|Aves]]"],
+      ["Order", "[[Anseriformes]]"],
+      ["Superfamily", "[[Anatoidea]]"],
+      ["Family", "[[Anatidae]]"]
+    ]
+  }
+}

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Maze</title>
+<link rel="icon" href="assets/icons/favicon.png" type="image/png">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/frame.css">
+<link rel="stylesheet" href="css/landing.css">
+<script src="js/landing.js" defer></script>
+</head>
+<body>
+
+  <div class="bg-decor">
+    <div class="dots tl"></div>
+    <div class="dots br"></div>
+    <div class="circle c1"></div>
+    <div class="circle c2"></div>
+    <div class="circle c3"></div>
+    <div class="ring r1"></div>
+    <div class="ring r2"></div>
+  </div>
+
+  <!-- maze frame: identical on every page -->
+  <div class="maze-frame" aria-hidden="true"></div>
+  <header class="maze-header">
+    <a class="maze-logo" href="index.html">THE <span>MAZE</span></a>
+    <p class="maze-tag">Webprogramming SoSe 26</p>
+  </header>
+  <!-- /maze frame -->
+
+  <main class="hero">
+    <p class="eyebrow">A website that doesn't want to be finished</p>
+    <h1>Somewhere in here<br>is a <span class="accent">goose</span>.</h1>
+    <p class="pitch">
+      Catch it to win. That's the whole rulebook. What it doesn't tell you is
+      how many pages you'll wander through first, or how many buttons are lying
+      to you along the way. Every subpage looks and behaves a little differently —
+      some are honest, most are not.
+    </p>
+
+    <div class="stage">
+      <img id="goose" class="goose" src="assets/geese/goose_standing.png" width="800" height="800"
+           alt="A white cartoon goose standing in the middle of the page, watching you">
+      <button id="cta" class="cta" type="button">Start the maze</button>
+    </div>
+
+    <p class="hint" id="hint">go on, try to catch it by clicking it</p>
+  </main>
+
+  <footer>
+    <p class="reset-note">Lost? Click <strong>THE <span>MAZE</span></strong> at the top to start over at any time.</p>
+    <p>Nothing on this page is guaranteed to stay where you left it.</p>
+  </footer>
+
+  <!-- hint popup: opened by js/landing.js after 2 returns via the logo -->
+  <dialog id="hint-dialog" class="hint-dialog" aria-labelledby="hint-title">
+    <div id="hint-ask">
+      <h2 id="hint-title">In need of a hint?</h2>
+      <div class="hint-actions">
+        <button type="button" class="btn-primary" id="hint-yes">Get a hint</button>
+        <button type="button" class="btn-secondary" id="hint-no">Dismiss</button>
+      </div>
+    </div>
+    <div id="hint-answer" hidden>
+      <svg class="hint-arrow" viewBox="0 0 60 60" fill="none" stroke="currentColor"
+           stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M54 54 C 48 28, 32 12, 8 8"/>
+        <path d="M8 8 L 20 4 M8 8 L 16 18"/>
+      </svg>
+      <p class="hint-text">Notice the frame and know that you are not yet lost.</p>
+      <button type="button" class="btn-primary" id="hint-close">Close</button>
+    </div>
+  </dialog>
+
+</body>
+</html>

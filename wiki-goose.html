@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Goose – WikiGoose</title>
+<meta name="description" content="Goose: an encyclopedia article about geese, their names, habits and history.">
+<link rel="icon" href="assets/icons/favicon.png" type="image/png">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/frame.css">
+<link rel="stylesheet" href="css/wiki.css">
+<link rel="stylesheet" href="css/wiki-goose.css">
+<script src="js/frame.js" defer></script>
+<script src="js/wiki-goose.js" defer></script>
+</head>
+<body id="top">
+
+  <!-- maze frame: identical on every page -->
+  <div class="maze-frame" aria-hidden="true"></div>
+  <header class="maze-header">
+    <a class="maze-logo" href="index.html">THE <span>MAZE</span></a>
+    <p class="maze-tag">Webprogramming SoSe 26</p>
+  </header>
+  <!-- /maze frame -->
+
+  <!-- ===== the encyclopedia page ===== -->
+  <div class="wiki">
+
+    <!-- top bar: logo, search, user links -->
+    <header class="wiki-header">
+      <a class="wiki-logo" href="wiki-main.html">
+        <svg class="wiki-logo-icon" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <text x="20" y="27" text-anchor="middle" font-family="Georgia, serif" font-size="20">G</text>
+        </svg>
+        <span class="wiki-logo-text">
+          <span class="wiki-wordmark">WikiGoose</span>
+          <span class="wiki-tagline">The Free Goose Encyclopedia</span>
+        </span>
+      </a>
+
+      <!-- cosmetic search bar: only looks like one, nothing to type or submit -->
+      <div class="wiki-search" aria-hidden="true">
+        <span class="wiki-search-field">Search WikiGoose</span>
+        <span class="wiki-search-button">Search</span>
+      </div>
+
+      <!-- cosmetic: these only look like links -->
+      <nav class="wiki-user-links" aria-label="Personal tools">
+        <span class="wiki-fake-link">Donate</span>
+        <span class="wiki-fake-link">Create account</span>
+        <span class="wiki-fake-link">Log in</span>
+      </nav>
+    </header>
+
+    <div class="wiki-layout">
+
+      <!-- table of contents: the list is filled in by js/wiki-goose.js -->
+      <nav class="wiki-toc" aria-labelledby="toc-title">
+        <h2 id="toc-title" class="wiki-toc-title">Contents</h2>
+        <ol id="toc-list" class="wiki-toc-list">
+          <li><a href="#top">(Top)</a></li>
+        </ol>
+      </nav>
+
+      <main class="wiki-main">
+        <div class="wiki-titlebar">
+          <h1 id="page-title">Goose</h1>
+        </div>
+
+        <div class="wiki-tabs">
+          <ul>
+            <li class="is-selected"><a href="wiki-goose.html">Article</a></li>
+            <li><span class="wiki-fake-link">Talk</span></li>
+          </ul>
+          <ul>
+            <li class="is-selected"><a href="wiki-goose.html">Read</a></li>
+            <li><span class="wiki-fake-link">View source</span></li>
+            <li><span class="wiki-fake-link">View history</span></li>
+          </ul>
+        </div>
+
+        <p class="wiki-sitesub">From WikiGoose, the free encyclopedia</p>
+
+        <!-- article body, built by js/wiki-goose.js:
+             hatnote + infobox from data/wiki-goose.json, text from data/wiki-goose.wiki -->
+        <article id="article" class="wiki-article">
+          <p class="wiki-loading">Loading article…</p>
+        </article>
+      </main>
+
+    </div>
+
+    <footer class="wiki-footer">
+      <p>This page was last edited on 12 November 2026.</p>
+
+      <p>
+        Text adapted from the Wikipedia article
+        “<a href="https://en.wikipedia.org/wiki/Goose">Goose</a>” by
+        <a href="https://en.wikipedia.org/w/index.php?title=Goose&amp;action=history">Wikipedia contributors</a>,
+        available under the
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">Creative Commons Attribution-ShareAlike 4.0 License</a>.
+        Changes: shortened and edited. This page is not affiliated with Wikipedia or the Wikimedia Foundation.
+      </p>
+      <!-- cosmetic: these only look like links -->
+      <div class="wiki-footer-links">
+        <span class="wiki-fake-link">Privacy policy</span>
+        <span class="wiki-fake-link">About WikiGoose</span>
+        <span class="wiki-fake-link">Disclaimers</span>
+      </div>
+    </footer>
+
+  </div>
+
+</body>
+</html>

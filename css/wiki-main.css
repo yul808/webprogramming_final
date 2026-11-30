@@ -1,0 +1,162 @@
+/* ==========================================================
+   wiki-main.css — wiki-main.html (WikiGoose main page)
+   Shared WikiGoose look (colors, top bar, tabs, footer): css/wiki.css
+   This file: welcome banner and the colored boxes of a wiki main page.
+   Values measured on https://en.wikipedia.org/wiki/Main_Page (2026-11-24).
+   Heavy AI-use to interprete WIkipedia Source.
+   ========================================================== */
+
+:root {
+  /* box colors: header background / header border / box border / box background */
+  --mp-green-head: #cef2e0;
+  --mp-green-line: #a3bfb1;
+  --mp-green-border: #cef2e0;
+  --mp-green-bg: #f5fffa;
+
+  --mp-blue-head: #cedff2;
+  --mp-blue-line: #a3b0bf;
+  --mp-blue-border: #cedff2;
+  --mp-blue-bg: #f5faff;
+
+  --mp-purple-head: #ddcef2;
+  --mp-purple-line: #afa3bf;
+  --mp-purple-border: #ddcef2;
+  --mp-purple-bg: #faf5ff;
+}
+
+.mp {
+  padding-top: 1rem;
+}
+
+/* the main page shows its tabs without a title above them */
+.mp-tabs {
+  border-bottom: 1px solid var(--wiki-border);
+  margin-bottom: 0.25rem;
+}
+
+/* ---------- welcome banner ---------- */
+.mp-welcome {
+  margin-top: 0.25rem;
+  padding: 0.6rem 0.5rem 0.5rem;
+  border: 1px solid #dddddd;
+  background: #f9f9f9;
+  text-align: center;
+}
+.mp-welcome h1 {
+  font-family: var(--font-body);  /* sans-serif here, unlike article titles */
+  font-size: 1.62rem;
+  font-weight: 400;
+  line-height: 1.375;
+}
+.mp-welcome p { margin: 0.25rem 0 0; }
+.mp-count { font-size: var(--wiki-small); }
+
+/* ---------- two columns ---------- */
+.mp-upper {
+  display: flex;
+  gap: 0.25rem;
+  margin-top: 0.25rem;
+}
+.mp-left  { flex: 55 1 0; }  /* roughly 55 / 45 like the original */
+.mp-right { flex: 45 1 0; }
+
+.mp-col {
+  min-width: 0;
+  padding: 0 0.5rem 0.5rem;
+}
+.mp-left {
+  border: 1px solid var(--mp-green-border);
+  background: var(--mp-green-bg);
+}
+.mp-right {
+  border: 1px solid var(--mp-blue-border);
+  background: var(--mp-blue-bg);
+}
+
+/* ---------- boxes ---------- */
+.mp-box h2 {
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.375;
+  color: var(--wiki-heading);
+  margin: 0.6rem 0;
+  padding: 0.24rem 0.48rem;
+}
+.mp-left h2 {
+  background: var(--mp-green-head);
+  border: 1px solid var(--mp-green-line);
+}
+.mp-right h2 {
+  background: var(--mp-blue-head);
+  border: 1px solid var(--mp-blue-line);
+}
+
+.mp-box p { margin-bottom: 0.5rem; }
+.mp-box ul {
+  margin: 0 0 0.5rem 1.6em;
+  padding: 0;
+  list-style: disc;
+}
+.mp-box li { margin-bottom: 0.1em; }
+
+/* contain the floated image inside its box */
+.mp-box { display: flow-root; }
+
+/* wanted posters (styles in css/wiki.css), sized by their font-size */
+.mp-poster {
+  float: left;
+  width: 11rem;
+  margin: 0.4rem 1rem 0.5rem 0.25rem;
+}
+.mp-poster .wanted { font-size: 0.62rem; }
+
+.mp-poster-large {
+  float: none;
+  width: 15rem;
+  flex-shrink: 0;
+  margin: 0.75rem;
+}
+.mp-poster-large .wanted { font-size: 0.85rem; }
+/* the running goose is wider than the standing one: zoom in less */
+.mp-poster-large .wanted-portrait img { transform: scale(1.1); }
+
+.mp-more {
+  clear: both;
+  text-align: right;
+  font-size: var(--wiki-small);
+}
+
+/* ---------- full-width purple box ---------- */
+.mp-lower {
+  margin-top: 0.25rem;
+  padding: 0 0.5rem 0.5rem;
+  border: 1px solid var(--mp-purple-border);
+  background: var(--mp-purple-bg);
+}
+.mp-lower h2 {
+  background: var(--mp-purple-head);
+  border: 1px solid var(--mp-purple-line);
+}
+
+.mp-picture {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.mp-picture small {
+  display: block;
+  margin-top: 0.5rem;
+  color: var(--wiki-subtle);
+}
+
+/* ---------- narrower screens: stack the columns ---------- */
+@media (max-width: 900px) {
+  .mp-upper { flex-direction: column; }
+}
+
+@media (max-width: 560px) {
+  .mp-poster { width: 8rem; }
+  .mp-poster .wanted { font-size: 0.45rem; }
+  .mp-picture { flex-direction: column; align-items: flex-start; }
+}

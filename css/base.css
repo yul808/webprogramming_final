@@ -1,0 +1,95 @@
+/* ==========================================================
+   base.css shares tokens and resets for every page.
+   Each page links this first, then its own css/<page>.css,
+   which overrides the variables to get its own look.
+   ========================================================== */
+
+/* --- Fonts (self-hosted) ---------------------------------
+   Only the regular (400) weights are in fonts/ so far.
+   Bolder weights are faked by the browser until you add
+   e.g. baloo-2-v23-latin-700.woff2 / -800 and matching
+   @font-face blocks with font-weight: 700 / 800.
+---------------------------------------------------------- */
+@font-face {
+  font-family: "Baloo 2";
+  src: url("../fonts/baloo-2-v23-latin-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-v20-latin-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --- Design tokens ------------------------------------- */
+:root {
+  --blue: #3D6EF3;
+  --orange: #FF5A1F;
+  --orange-dark: #E14A14;   /* hover state for the orange buttons */
+  --blue-light: #6C93FF;    /* decorative circles on blue backround */
+  --white: #FFFFFF;
+  --ink: #111111;
+
+  --bg: var(--blue);
+  --text: var(--white);
+  --accent: var(--orange);
+
+  --font-display: "Baloo 2", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
+
+  --step-0: 1rem;
+  --step-1: 1.25rem;
+  --step-2: 1.75rem;
+  --step-3: 2.5rem;
+  --step-4: 3.5rem;
+
+  --space-s: 0.5rem;
+  --space-m: 1rem;
+  --space-l: 2rem;
+  --space-xl: 4rem;
+}
+
+/* --- Reset --------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, h4, p, figure, ul, ol { margin: 0; }
+img, svg { display: block; max-width: 100%; height: auto; }
+button, input, textarea, select { font: inherit; }
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.6;
+}
+
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; }
+
+/* --- Accessibility ------------------------------------- */
+/* hidden on screen, still read by screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "query": "goose",
+  "next": "goose.html",
+
+  "chips": [
+    { "label": "Embden geese",  "image": "" },
+    { "label": "Canada geese",  "image": "" },
+    { "label": "Greylag goose", "image": "" },
+    { "label": "Goose eggs",    "image": "" },
+    { "label": "Wild geese",    "image": "" },
+    { "label": "Goose drawing", "image": "" },
+    { "label": "Barnacle goose","image": "" }
+  ],
+
+  "results": [
+    {
+      "image": "assets/photos/Photo_by_Alfonso_Betancourt.jpg", "ratio": "4 / 3",
+      "alt": "a goose in a body of water",
+      "title": "Water Goose", "source": "Unsplash",
+      "href": "https://unsplash.com/de/fotos/eine-gans-steht-in-flachem-wasser-und-breitet-ihre-flugel-aus-rr2VXxRTLfM",
+      "credit": "Photo by Alfonso Betancourt"
+    },
+    {
+      "image": "assets/photos/Photo_by_Andreas_Hoja.jpg", "ratio": "3 / 4",
+      "alt": "a goose with its chicks walking on grass",
+      "title": "Goose Family", "source": "Pixabay",
+      "href": "https://pixabay.com/photos/bird-water-bird-greylag-goose-chick-7921942/",
+      "credit": "Photo by Andreas Hoja"
+    },
+    {
+      "image": "assets/photos/Photo_by_Birgit_Roehrs.jpg", "ratio": "3 / 2",
+      "alt": "four geese standing on a meadow",
+      "title": "4 Geese", "source": "Pixabay",
+      "href": "https://pixabay.com/photos/birds-geese-ornithology-poultry-2655516/",
+      "credit": "Photo by Birgit Roehrs"
+    },
+    {
+      "image": "assets/photos/Photo_by_Brett_Beutell.jpg", "ratio": "4 / 3",
+      "alt": "a goose with its peak lifted upwards",
+      "title": "Snobby Goose", "source": "Unsplash",
+      "href": "https://unsplash.com/de/fotos/eine-weisse-ente-die-auf-einem-uppigen-grunen-feld-steht-dnboOsJZy-8",
+      "credit": "Photo by Brett Beutell"
+    },
+
+
+    {
+      "image": "assets/photos/Photo_by_Elsemargriet.jpg", "ratio": "1 / 1",
+      "alt": "a gaggle of geese near a river",
+      "title": "A Gaggle of Geese", "source": "Pixabay",
+      "href": "https://pixabay.com/photos/geese-birds-spring-waterfowl-7898732/",
+      "credit": "Photo by Elsemargriet"
+    },
+    {
+      "image": "assets/photos/Photo_by_Hans_Benn.jpg", "ratio": "3 / 2",
+      "alt": "landing greylag geese over winter meadow",
+      "title": "Landing Greylag Geese", "source": "Pixabay",
+      "href": "https://pixabay.com/photos/gray-geese-approach-winter-meadow-7602847/",
+      "credit": "Photo by Hans Benn"
+    },
+    {
+      "image": "assets/photos/Photo_by_Joshua_Choate.jpg", "ratio": "4 / 5",
+      "alt": "greaylag geese on a meadow",
+      "title": "Greylag Geese (Anser anser)", "source": "Pixabay",
+      "href": "https://pixabay.com/photos/greylag-geese-goslings-meadow-geese-6281214/",
+      "credit": "Photo by Joshua Choate"
+    },
+    {
+      "image": "assets/photos/Photo_by_Nick_Fewings.jpg", "ratio": "3 / 2",
+      "alt": "A swan standing by a river",
+      "title": "Swan or Goose?", "source": "Unsplash",
+      "href": "https://unsplash.com/de/fotos/weisser-schwan-tagsuber-auf-grunem-gras-in-der-nahe-des-sees-RMbwlUKyTcU",
+      "credit": "Photo by Nick Fewings"
+    },
+    {
+      "image": "assets/photos/Photo_by_Walter_Brunner.jpg", "ratio": "1 / 1",
+      "alt": "a goose stanting in a body of water",
+      "title": "A Goose in its natural habitat", "source": "Unsplash",
+      "href": "https://unsplash.com/de/fotos/eine-gans-steht-stolz-im-wasser-fbPpMQMTJdE",
+      "credit": "Photo by Walter Brunner"
+    }
+  ]
+}

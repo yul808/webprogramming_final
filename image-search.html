@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>goose – Goose Image Search</title>
+<meta name="description" content="Image search results for goose. Lots of geese. One of them is not like the others.">
+<link rel="icon" href="assets/icons/favicon.png" type="image/png">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/frame.css">
+<link rel="stylesheet" href="css/image-search.css">
+<script src="js/frame.js" defer></script>
+<script src="js/image-search.js" defer></script>
+</head>
+<body>
+
+  <!-- maze frame: identical on every page -->
+  <div class="maze-frame" aria-hidden="true"></div>
+  <header class="maze-header">
+    <a class="maze-logo" href="index.html">THE <span>MAZE</span></a>
+    <p class="maze-tag">Webprogramming SoSe 26</p>
+  </header>
+  <!-- /maze frame -->
+
+  <!-- ===== the image search =====
+       Chips and results come from data/image-search.json (built by js/image-search.js).
+       Nothing on this page leaves the site except the result photos:
+       the search bar is only a picture of one, the tabs and chips switch views on the page. -->
+  <div class="search-page">
+
+    <header class="search-header">
+      <!-- own wordmark, own colours: no search-engine logo (for trademark reasons) -->
+      <a class="search-logo" href="image-search.html" aria-label="Goose, image search home">
+        <span>G</span><span>o</span><span>o</span><span>s</span><span>e</span>
+      </a>
+
+      <!-- cosmetic search bar: looks like one, but there is nothing to type or submit -->
+      <div class="search-box">
+        <span class="visually-hidden">Searched for:</span>
+        <span class="search-query" id="search-query">goose</span>
+        <span class="search-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </span>
+        <span class="search-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+        </span>
+      </div>
+    </header>
+
+    <!-- tabs: buttons that switch between the image results and the error view.
+         aria-pressed marks the active one (js/image-search.js changes it). -->
+    <nav class="search-tabs" id="tabs" aria-label="Search types">
+      <button type="button" class="search-tab" aria-pressed="false">All</button>
+      <button type="button" class="search-tab" aria-pressed="true" data-view="images">Images</button>
+      <button type="button" class="search-tab" aria-pressed="false">Videos</button>
+      <button type="button" class="search-tab" aria-pressed="false">News</button>
+      <button type="button" class="search-tab" aria-pressed="false">Web</button>
+      <button type="button" class="search-tab" aria-pressed="false">More</button>
+      <button type="button" class="search-tab" aria-pressed="false">Tools</button>
+    </nav>
+
+    <main class="search-main">
+      <h1 class="visually-hidden">Image results for “goose”</h1>
+
+      <!-- view 1: the image results -->
+      <div id="view-images">
+        <!-- related searches, filled in by js/image-search.js -->
+        <ul class="search-chips" id="chips" aria-label="Related searches"></ul>
+
+        <!-- the image grid, filled in by js/image-search.js -->
+        <ul class="search-results" id="results">
+          <li class="search-loading">Loading images…</li>
+        </ul>
+      </div>
+
+      <!-- view 2: every other tab and every chip shows this (PLACEHOLDER wording) -->
+      <div class="search-error" id="view-error" tabindex="-1" hidden>
+        <p class="search-error-title">Page could not be loaded.</p>
+        <p>Try again later, or go back to <button type="button" class="search-error-link" id="back-to-images">Images</button>.</p>
+      </div>
+    </main>
+
+    <!-- image credits: every photo needs one (CC licenses). Filled in from the "credit" fields. -->
+    <footer class="search-footer">
+      <h2>Image credits</h2>
+      <ul id="credits"></ul>
+      <p>This page is not affiliated with any search engine.</p>
+    </footer>
+  </div>
+
+  <!-- read out by screen readers when the goose is found -->
+  <p class="visually-hidden" id="status" aria-live="polite"></p>
+
+</body>
+</html>

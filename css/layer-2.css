@@ -1,0 +1,50 @@
+/* ==========================================================
+   layer-2.css — TEMPORARY placeholder styles for layer-2.html.
+   Deliberately plain so it is obviously unfinished.
+   Replace with the real design of the second layer.
+   ========================================================== */
+
+:root {
+  --bg: #f4f4f4;
+  --text: #333333;
+  --accent: var(--blue);  /* focus outline */
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.placeholder {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 2rem;
+  padding: 2rem;
+  border: 3px dashed #b5b5b5;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.placeholder-label {
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+
+.placeholder h1 {
+  font-size: var(--step-4);
+  color: var(--blue);
+}
+
+.placeholder-footer {
+  padding: 0 2rem 1.5rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #888888;
+}
